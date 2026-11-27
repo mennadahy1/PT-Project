@@ -204,10 +204,7 @@ int main()
 
 	ActionType ActType;
 
-	///TODO:  
-	//You must add a case for EACH action (both Create-Grid mode and Game mode actions)
-	//Add cases for the missing actions below
-	do
+		do
 	{
 		ActType = pIn->GetUserAction();
 
