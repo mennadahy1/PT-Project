@@ -189,6 +189,15 @@ void Output::CreateDesignModeToolBar() const
 
 	///TODO: Prepare images for each menu item and add it to the list
 
+	MenuItemImages[ITM_SELECT_CARD] = "images\\Menu_SelectCard.jpg";
+	MenuItemImages[ITM_COPY_CARD] = "images\\Menu_CopyCard.jpg";
+	MenuItemImages[ITM_PASTE_CARD] = "images\\Menu_PasteCard.jpg";
+	MenuItemImages[ITM_DELETE_CARD] = "images\\Menu_DeleteCard.jpg";
+	MenuItemImages[ITM_MOVE_CARD] = "images\\Menu_MoveCard.jpg";
+	MenuItemImages[ITM_SHUFFLE_CARD] = "images\\Menu_ShuffleCard.jpg";
+	MenuItemImages[ITM_SAVE_GRID] = "images\\Menu_SaveGrid.jpg";
+	MenuItemImages[ITM_OPEN_GRID] = "images\\Menu_OpenGrid.jpg";
+
 
 
 	// Draw menu item one image at a time
@@ -219,7 +228,9 @@ void Output::CreatePlayModeToolBar() const
 
 	///TODO: Prepare images for each menu item and add it to the list
 
-
+	MenuItemImages[ITM_INPUT_DICE_VALUE] = "images\\Menu_InputDice.jpg";
+	MenuItemImages[ITM_NEW_GAME] = "images\\Menu_NewGame.jpg";
+	MenuItemImages[ITM_EXIT_PLAY] = "images\\Menu_Exit.jpg";
 
 	// Draw menu item one image at a time
 	for(int i=0; i < PLAY_ITM_COUNT; i++)
