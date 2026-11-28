@@ -254,32 +254,25 @@ void Output::PrintMessage(string msg) const	//Prints a message on status bar
 
 void Output::PrintPlayersInfo(string info)
 {
-	///TODO: Clear what was written on the toolbar
-
-	// Hint: call the output function that clears the play mode toolbar
+	// Clear the toolbar by redrawing the play mode toolbar
+	CreatePlayModeToolBar();
 
 	// Set the pen and font before drawing the string on the window
-	pWind->SetPen(UI.PlayerInfoColor); 
-	pWind->SetFont(20, BOLD , BY_NAME, "Verdana");   
+	pWind->SetPen(UI.PlayerInfoColor);
+	pWind->SetFont(20, BOLD, BY_NAME, "Verdana");
 
-	int w=0, h=0;
+	int w = 0, h = 0;
 
-	///TODO: Calculate the Width and Height of the string if drawn using the current font 
-	
-	// Hint: (Use GetStringSize() window function on variable: info) 
-	//        to set the "w" and "h" variables with its width and height
-	
+	// Calculate the Width and Height of the string
+	pWind->GetStringSize(w, h, info);
 
 	// Set the start X & Y coordinate of drawing the string
 	int x = UI.width - w - 20; // space 20 before the right-side of the window
-	                           // ( - w ) because x is the coordinate of the start point of the string (upper left)
+	// ( - w ) because x is the coordinate of the start point of the string (upper left)
 	int y = (UI.ToolBarHeight - h) / 2; // in the Middle of the toolbar height
 
-
-	///TODO: Draw the string "info" in the specified location (x, y)
-
-
-
+	// Draw the string "info" in the specified location (x, y)
+	pWind->DrawString(x, y, info);
 }
 
 //======================================================================================//
