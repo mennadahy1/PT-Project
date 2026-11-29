@@ -93,7 +93,7 @@ int Output::GetCellStartX(const CellPosition & cellPos) const
 	
 	// Hint: use HCell of the passed cellPos and UI.CellWidth
 
-	return 0; // this line should be changed with your implementation
+	return cellPos.HCell()*UI.CellWidth; // this line should be changed with your implementation
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////
@@ -104,7 +104,7 @@ int Output::GetCellStartY(const CellPosition & cellPos) const
 
 	// Hint: use VCell of the passed cellPos, UI.CellHeight, and UI.ToolBarHeight
 
-	return 0; // this line should be changed with your implementation
+	return cellPos.VCell()*UI.CellHeight+UI.ToolBarHeight; // this line should be changed with your implementation
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////
@@ -124,7 +124,7 @@ void Output::DrawCardCode(const CellPosition & cellPos, string cardCode) const
 	pWind->SetFont(UI.CardCodeFont, BOLD , BY_NAME, "Comic Sans MS");  
 	
 	///TODO: Draw the string of cardCode in the location (x,y) - one line of code
-	
+	pWind->DrawString(x, y, cardCode);
 
 
 }
@@ -302,17 +302,20 @@ void Output::DrawCell(const CellPosition & cellPos, string cardCode, bool highli
 		pWind->SetBrush(UI.CellColor_NoCard);
 
 	///TODO: in the next line, or || the other chess card codes: "QUN", etc.
-	else if (cardCode == "KNG") 
-		; ///TODO: set brush with UI.CellColor_HasChessCard
+
+	else if (cardCode == "KNG" || cardCode == "NYT" || cardCode == "ROK" || cardCode == "QUN")
+		 ///TODO: set brush with UI.CellColor_HasChessCard
+		pWind->SetBrush(UI.CellColor_HasChessCard);
+
 
 	else // means if a normal card
-		; ///TODO: set brush with UI.CellColor_HasNormCard
-
+		 ///TODO: set brush with UI.CellColor_HasNormCard
+		pWind->SetBrush(UI.CellColor_HasNormCard);
 
 	///TODO: Draw the Cell Rectangle using the appropriate coordinates
 	
-	// Hint: Calculate the coordinates using: cellStartX, cellStartY, UI.CellWidth, UI.CellHeight
-	
+	// Hint: Calculat(e the coordinates using: cellStartX, cellStartY, UI.CellWidth, UI.CellHeight
+	pWind->DrawRectangle(cellStartX,cellStartY,cellStartX+ UI.CellWidth,cellStartY+ UI.CellHeight);
 
 
 	// ----- 2- Draw the CELL number (the small number at the bottom right of the cell) -----
@@ -326,7 +329,7 @@ void Output::DrawCell(const CellPosition & cellPos, string cardCode, bool highli
 	
 	// Hint: (Use GetIntegerSize() window function on variable: cellNum) 
 	//        to set the "w" and "h" variables with its width and height
-
+	pWind->GetIntegerSize(w, h, cellNum);
 
 
 	// Calculate X & Y coordinate of the start point of writing the card number (upper left point of the cell num)
@@ -336,7 +339,7 @@ void Output::DrawCell(const CellPosition & cellPos, string cardCode, bool highli
 												   // ( - w ) because y is for the start point of cell num (num's upper corner)
 	
 	///TODO: Draw the Integer cellNum in the x and y location
-
+	pWind->DrawInteger(x, y, cellNum);
 	
 
 	// ----- 3- Draw card code (if any) -----
@@ -353,8 +356,8 @@ void Output::DrawPlayer(const CellPosition & cellPos, int playerNum, color playe
 	///TODO: Validate the playerNum, if not valid, return; out of the function
 
 	// Hint: use the MaxPlayerCount and check the correct range of playerNum
-
-
+	if (playerNum < 0 || playerNum >= MaxPlayerCount || !cellPos.IsValidCell())
+		return;
 	// Get the X & Y coordinates of the start point of the cell (its upper left corner)
 	int cellStartX = GetCellStartX(cellPos);
 	int cellStartY = GetCellStartY(cellPos);
@@ -385,8 +388,10 @@ void Output::DrawPlayer(const CellPosition & cellPos, int playerNum, color playe
 	//       and filled with: playerColor
 
 	// Hint: first set the pen and brush with playerColor before draw the circle (3 lines of code)
+	pWind->SetPen(playerColor);
 
-
+	pWind->SetBrush(playerColor);
+	pWind->DrawCircle(x, y, radius);
 
 	
 }
