@@ -49,7 +49,14 @@ int main()
 	///TODO: Call Function DrawCell of Class Ouput Multiple Times
 	///       to draw cells in the cell positions declared above
 	///       with their respective card codes:LDR, etc.
-	
+	pOut->DrawCell(card_cel,"CEL");
+	pOut->DrawCell(card_dic,"DIC");
+	pOut->DrawCell(card_kng,"KNG");
+	pOut->DrawCell(card_ldr,"LDR");
+	pOut->DrawCell(card_nyt,"NYT");
+
+
+
 
 	pOut->PrintMessage("Highlighting cell number 1 and 99,  Click to continue");
 	pIn->GetPointClicked(x,y);	//Wait for any click
@@ -57,6 +64,8 @@ int main()
 	
 	///TODO: Call Function DrawCell of Class Ouput Multiple Times
 	///       to highlight cell number 1 and 99: card_dic and card_cel
+	pOut->DrawCell(card_cel,"CEL",true);
+	pOut->DrawCell(card_dic,"DIC",true);
 
 
 	pOut->PrintMessage("FINISHED - Drawing (Cells with CARDS) + Highlighted Test,  Click to continue");
@@ -84,7 +93,14 @@ int main()
 	///       playerNum (5) with color (PlayerColors[1] defined in UI object) in cell position (player_pos3 declared above) 
 	///       playerNum (-1) with color (PlayerColors[1] defined in UI object) in cell position (player_pos3 declared above) 
 	///       Note that some of the above player positions and player numbers are (INVALID) --> for testing the validation conditions
-
+	pOut->DrawPlayer(player_pos1,0,UI.PlayerColors[0]);
+	pOut->DrawPlayer(player_pos1, 1, UI.PlayerColors[1]);
+	pOut->DrawPlayer(player_pos1, 2, UI.PlayerColors[2]);
+	pOut->DrawPlayer(player_pos1, 3, UI.PlayerColors[3]);
+	pOut->DrawPlayer(player_pos2, 0, UI.PlayerColors[0]);
+	pOut->DrawPlayer(player_pos3, 1, UI.PlayerColors[1]);
+	pOut->DrawPlayer(player_pos3, 5, UI.PlayerColors[1]);
+	pOut->DrawPlayer(player_pos3, -1, UI.PlayerColors[1]);
 
 	pOut->PrintMessage("FINISHED - Drawing (Players) Test,  Click to continue");
 	pIn->GetPointClicked(x,y);	//Wait for any click
@@ -103,11 +119,10 @@ int main()
 	pIn->GetPointClicked(x,y);	//Wait for any click
 
 
-	///TODO: Add code here to 
-	// 1- Call GetInteger Function and receive its returned integer
-	// 2- Print it in the status bar in this format:   You Entered: 116
-	//    (assuming the entered number is 116)
-	// 3- Call GetPointClicked() function
+	pOut->PrintMessage("Enter an integer then press Enter");
+	int n = pIn->GetInteger(pOut);
+	pOut->PrintMessage("You Entered: " + to_string(n));
+	pIn->GetPointClicked(x, y);
 
 
 
@@ -230,10 +245,7 @@ int main()
 
 	ActionType ActType;
 
-	///TODO:  
-	//You must add a case for EACH action (both Create-Grid mode and Game mode actions)
-	//Add cases for the missing actions below
-	do
+		do
 	{
 		ActType = pIn->GetUserAction();
 
@@ -247,16 +259,43 @@ int main()
 			break;
 
 		case TO_PLAY_MODE:
-
-			///TODO:  Call Function (PrintPlayersInfo) of Class Output with a string similar to 
-			//        the one given in the screenshot of project document
-
-			pOut->PrintMessage("Action: TO_PLAY_MODE , Click anywhere");
 			pOut->CreatePlayModeToolBar();
+			pOut->PrintPlayersInfo("P0(100, 3), P1(100, 3), P2(100, 3), P3(100, 3) | Curr = 1");
+			pOut->PrintMessage("Action: TO_PLAY_MODE , Click anywhere");
 			break;
 
 
-			///TODO:  ADD Cases similarly for ALL the remaining actions of DESIGN Mode
+		case SELECT_CARD:
+			pOut->PrintMessage("Action: SELECT_CARD , Click anywhere");
+			break;
+
+		case COPY_CARD:
+			pOut->PrintMessage("Action: COPY_CARD , Click anywhere");
+			break;
+
+		case PASTE_CARD:
+			pOut->PrintMessage("Action: PASTE_CARD , Click anywhere");
+			break;
+
+		case DELETE_CARD:
+			pOut->PrintMessage("Action: DELETE_CARD , Click anywhere");
+			break;
+
+		case MOVE_CARD:
+			pOut->PrintMessage("Action: MOVE_CARD , Click anywhere");
+			break;
+
+		case SHUFFLE_CARD:
+			pOut->PrintMessage("Action: SHUFFLE_CARD , Click anywhere");
+			break;
+
+		case SAVE_GRID:
+			pOut->PrintMessage("Action: SAVE_GRID , Click anywhere");
+			break;
+
+		case OPEN_GRID:
+			pOut->PrintMessage("Action: OPEN_GRID , Click anywhere");
+			break;
 
 
 		case ROLL_DICE:
@@ -269,8 +308,26 @@ int main()
 			break;
 
 
-			///TODO:  ADD Cases similarly for ALL the remaining actions of PLAY Mode
+		case INPUT_DICE_VALUE:
+			pOut->PrintMessage("Action: INPUT_DICE_VALUE , Click anywhere");
+			break;
 
+		case NEW_GAME:
+			pOut->PrintMessage("Action: NEW_GAME , Click anywhere");
+			break;
+
+		case GRID_AREA:
+			pOut->PrintMessage("Action: GRID_AREA , Click anywhere");
+			break;
+
+		case STATUS:
+			pOut->PrintMessage("Action: STATUS , Click anywhere");
+			break;
+
+		case EMPTY:
+			pOut->PrintMessage("Action: EMPTY , Click anywhere");
+			break;
+			
 		}
 	}while(ActType != EXIT);
 
