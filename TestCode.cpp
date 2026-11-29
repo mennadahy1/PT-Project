@@ -161,12 +161,24 @@ int main()
 	CellPosition cellpos_1(0, 0);
 
 	///TODO:
-	// 1- Ask user to enter an integer and read it using GetInteger()
-	// 2- Call SetVCell() of cellpos_1 with that integer
-	// 3- Print GetVCell() of cellpos_1 as follows: "Now the vCell = 5" (assuming the entered integer is 5)
-	// 4- Call GetPointClicked()
-	// 5- Repeat the above steps FIVE TIMES
-	// 6- Repeat all the above steps to test SetHCell() function instead with the needed modifications
+	// done
+	for (int i = 0; i < 5; i++)
+	{
+		pOut->PrintMessage("Enter an integer for vCell:");
+		int v = pIn->GetInteger(pOut);
+		cellpos_1.SetVCell(v);
+		pOut->PrintMessage("Now the vCell = " + to_string(cellpos_1.VCell()));
+		pIn->GetPointClicked(x, y);
+	}
+
+	for (int i = 0; i < 5; i++)
+	{
+		pOut->PrintMessage("Enter an integer for hCell:");
+		int h = pIn->GetInteger(pOut);
+		cellpos_1.SetHCell(h);
+		pOut->PrintMessage("Now the hCell = " + to_string(cellpos_1.HCell()));
+		pIn->GetPointClicked(x, y);
+	}
 
 	pOut->PrintMessage("FINISHED - (Setters with Validation) Test, Click to continue");
 	pIn->GetPointClicked(x,y);	//Wait for any click
@@ -175,11 +187,19 @@ int main()
 	pIn->GetPointClicked(x,y);	//Wait for any click
 
 	/// TODO:
-	// 1- Read from user two integers representing vCell and hCell
-	// 2- Creates a CellPosition object of them
-	// 3- Use the function GetCellNum() to get the corresponding Cell Number (it used function : GetCellNumFromPosition() inside it)
-	// 4- Print the Cell Number on the status bar
-	// 5- Repeat the above steps Five TIMES
+	//done
+	for (int i = 0; i < 5; i++)
+	{
+		pOut->PrintMessage("Enter vCell:");
+		int v = pIn->GetInteger(pOut);
+		pOut->PrintMessage("Enter hCell:");
+		int h = pIn->GetInteger(pOut);
+
+		CellPosition cp(v, h);
+		int num = cp.GetCellNum();
+		pOut->PrintMessage("Cell Number = " + to_string(num));
+		pIn->GetPointClicked(x, y);
+	}
 
 	pOut->PrintMessage("FINISHED - (GetCellNumFromPosition) Test, Click to continue");
 	pIn->GetPointClicked(x,y);	//Wait for any click
@@ -188,11 +208,16 @@ int main()
 	pIn->GetPointClicked(x,y);	//Wait for any click
 
 	/// TODO:
-	// 1- Read from user one integer representing cellNum
-	// 2- Creates a CellPosition object of that integer using that constructor: CellPosition (int cellNum);
-	//   --> it uses the function : GetCellPositionFromNum () inside it
-	// 4- Print the Cell vCell and hCell on the status bar
-	// 5- Repeat the above steps Five TIMES
+	// done
+	for (int i = 0; i < 5; i++)
+	{
+		pOut->PrintMessage("Enter cellNum:");
+		int n = pIn->GetInteger(pOut);
+
+		CellPosition cp(n);
+		pOut->PrintMessage("vCell = " + to_string(cp.VCell()) + ", hCell = " + to_string(cp.HCell()));
+		pIn->GetPointClicked(x, y);
+	}
 
 	pOut->PrintMessage("FINISHED - (GetCellPositionFromNum) Test, Click to continue");
 	pIn->GetPointClicked(x,y);	//Wait for any click
